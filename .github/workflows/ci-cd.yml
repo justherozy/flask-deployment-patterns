@@ -90,3 +90,12 @@ jobs:
           done
           curl -fsS http://localhost:5000/ | grep -q "Environment:ci"
           echo "Home page shows the expected environment"
+
+      - name: Scan the image for vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: flask-service:ci
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "0"
