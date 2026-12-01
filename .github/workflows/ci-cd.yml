@@ -11,6 +11,20 @@ defaults:
     working-directory: docker-flask-nginx
 
 jobs:
+  lint-dockerfile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lint the Dockerfile
+        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
+        with:
+          dockerfile: docker-flask-nginx/Dockerfile
+
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
