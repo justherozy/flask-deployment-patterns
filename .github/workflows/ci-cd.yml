@@ -10,6 +10,10 @@ defaults:
   run:
     working-directory: docker-flask-nginx
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   lint-dockerfile:
     runs-on: ubuntu-24.04
