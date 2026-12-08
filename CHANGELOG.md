@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and release tags follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- Security policy (`SECURITY.md`) with private vulnerability reporting.
+- CI/CD section and pipeline status badge in the README.
+
+### Changed
+
+- Tests and the published image now run on Python 3.15 (previously 3.12).
+- Development tools updated: pytest 9.2.0 and ruff 0.17.6.
+
+## [1.0.0] - 2026-12-03
+
+### Added
+
+- First release of the Flask service, with a `/health` endpoint.
+- GitHub Actions pipeline ("Flask Service Pipeline"): Dockerfile lint, tests, image build with smoke test and vulnerability scan, and publish to Docker Hub.
+- Published image `justherozy/flask-service` with the tags `1.0.0`, `1.0`, `sha-<commit>` and `latest`.
+
+[Unreleased]: https://github.com/justherozy/flask-deployment-patterns/compare/v1.0.0...main
+[1.0.0]: https://github.com/justherozy/flask-deployment-patterns/releases/tag/v1.0.0
