@@ -88,7 +88,7 @@ This is a reference deployment, not a hardened production service. These are the
 1. **Application server.** Flask's development server is used. Replace it with `gunicorn` behind NGINX.
 2. **Container user.** The Flask container runs as root. Add a non-root `USER` to the Dockerfile.
 3. **Readiness.** Add a Compose `healthcheck` on `/health` and use `depends_on: condition: service_healthy`.
-4. **Image hygiene.** Pin base images by digest (`python:3.12-slim` and `nginx` are tags that can move) and make the Trivy scan fail the build on fixable CRITICAL findings. Flask is pinned, a `.dockerignore` exists and every image is scanned (report-only for now).
+4. **Image hygiene.** Pin base images by digest (`python:3.15-slim` and `nginx` are tags that can move) and make the Trivy scan fail the build on fixable CRITICAL findings. Flask is pinned, a `.dockerignore` exists and every image is scanned (report-only for now).
 5. **Transport security.** Terminate TLS at NGINX with a certificate (Let's Encrypt) and redirect HTTP to HTTPS.
 6. **Automation.** Done for the image: GitHub Actions lints, tests, builds, scans and publishes it on every merge to `main` and every version tag, with commit and version tags for rollback. Not yet automated: deploying the published image to the VM.
 7. **Provisioning.** Describe the VM and firewall rules as code (Terraform) instead of console clicks.
@@ -123,10 +123,4 @@ This is a reference deployment, not a hardened production service. These are the
 
 ## Environment
 
-Google Compute Engine VM, Debian 13, Docker Engine and Docker Compose, NGINX, Python 3.12 (container image) and Flask.
-
-## Author
-
-**Henry Oribe**: [github.com/justherozy](https://github.com/justherozy)
-
-Released under the [MIT License](LICENSE).
+Google Compute Engine VM, Debian 13, Docker Engine and Docker Compose, NGINX, Python 3.15 (container image) and Flask.
