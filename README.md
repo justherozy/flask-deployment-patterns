@@ -86,7 +86,7 @@ How the pipeline is secured:
 This is a reference deployment, not a hardened production service. These are the gaps between it and a production service, in priority order:
 
 1. **Application server.** Flask's development server is used. Replace it with `gunicorn` behind NGINX.
-2. **Container user.** The Flask container runs as root. Add a non-root `USER` to the Dockerfile.
+2. **Container hardening.** The container runs as a non-root user. Next steps: a read-only root filesystem and dropped Linux capabilities.
 3. **Readiness.** Add a Compose `healthcheck` on `/health` and use `depends_on: condition: service_healthy`.
 4. **Image hygiene.** Pin base images by digest (`python:3.15-slim` and `nginx` are tags that can move) and make the Trivy scan fail the build on fixable CRITICAL findings. Flask is pinned, a `.dockerignore` exists and every image is scanned (report-only for now).
 5. **Transport security.** Terminate TLS at NGINX with a certificate (Let's Encrypt) and redirect HTTP to HTTPS.

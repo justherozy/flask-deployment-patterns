@@ -101,6 +101,15 @@ jobs:
           curl -fsS http://localhost:5000/ | grep -q "Environment:ci"
           echo "Home page shows the expected environment"
 
+      - name: Check the container does not run as root
+        run: |
+          user_id=$(docker run --rm --entrypoint id flask-service:ci -u)
+          echo "Container user id: $user_id"
+          if [ "$user_id" = "0" ]; then
+            echo "The container runs as root"
+            exit 1
+          fi
+
       - name: Scan the image for vulnerabilities
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
