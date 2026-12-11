@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Tests and the published image now run on Python 3.15 (previously 3.12).
 - Development tools updated: pytest 9.2.0 and ruff 0.17.6.
 - The container now runs as an unprivileged user (uid 10001), and CI fails if it runs as root.
+- The Python base image is pinned by digest for reproducible builds.
 
 ## [1.0.0] - 2026-12-03
 
