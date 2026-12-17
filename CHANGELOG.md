@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-17
+
 ### Added
 
 - Security policy (`SECURITY.md`) with private vulnerability reporting.
@@ -17,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Development tools updated: pytest 9.2.0 and ruff 0.17.6.
 - The container now runs as an unprivileged user (uid 10001), and CI fails if it runs as root.
 - The Python base image is pinned by digest for reproducible builds.
+- The app now stops at startup in production when `DATABASE_URL` is not set.
 
 ## [1.0.0] - 2026-12-03
 
@@ -26,5 +29,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - GitHub Actions pipeline ("Flask Service Pipeline"): Dockerfile lint, tests, image build with smoke test and vulnerability scan, and publish to Docker Hub.
 - Published image `justherozy/flask-service` with the tags `1.0.0`, `1.0`, `sha-<commit>` and `latest`.
 
-[Unreleased]: https://github.com/justherozy/flask-deployment-patterns/compare/v1.0.0...main
+[Unreleased]: https://github.com/justherozy/flask-deployment-patterns/compare/v1.0.1...main
+[1.0.1]: https://github.com/justherozy/flask-deployment-patterns/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/justherozy/flask-deployment-patterns/releases/tag/v1.0.0
