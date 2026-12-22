@@ -65,7 +65,6 @@ How the pipeline is secured:
 - The Docker Hub token is stored in a GitHub Environment (`docker-hub`) that only allows `main` and `v*.*.*` tags. Only the publish job can read it. Pull requests and forks never receive it.
 - Every third-party action is pinned to a full commit SHA, and the workflow token is read-only by default.
 - `main` is protected by a ruleset: changes only through pull requests, the lint, test and build checks must pass, squash merges only, no force-pushes and no deletion.
-- Dependabot opens weekly update pull requests for GitHub Actions, Python packages and the Docker base image.
 - The Trivy scan reports HIGH and CRITICAL findings that have a fix. It does not fail the build yet.
 - The publish job rebuilds the image from the same commit that was tested. It does not push the exact image the build job tested.
 
@@ -99,8 +98,7 @@ This is a reference deployment, not a hardened production service. These are the
 ```
 .
 ├── .github/
-│   ├── workflows/ci-cd.yml    # CI/CD pipeline: lint, test, build, scan, publish
-│   └── dependabot.yml         # weekly dependency update pull requests
+│   └── workflows/ci-cd.yml    # CI/CD pipeline: lint, test, build, scan, publish
 ├── linux-flask-deployment/
 │   ├── app.py                     # Flask application (binds 127.0.0.1:5000)
 │   ├── student-app.service        # systemd unit
