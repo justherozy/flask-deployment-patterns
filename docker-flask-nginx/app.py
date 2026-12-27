@@ -6,7 +6,7 @@ app = Flask(__name__)
 APP_ENV = os.getenv("APP_ENV", "development")
 
 if APP_ENV == "production" and not os.getenv("DATABASE_URL"):
-    raise RuntimeError("DATABASE_URL must be set in production")
+    app.logger.warning("DATABASE_URL is not set")
 
 
 @app.route("/")
