@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-27
+
+### Fixed
+
+- The app no longer stops at startup in production when `DATABASE_URL` is not set; it logs a warning instead.
+
 ## [1.0.1] - 2026-12-17
 
 ### Added
@@ -29,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - GitHub Actions pipeline ("Flask Service Pipeline"): Dockerfile lint, tests, image build with smoke test and vulnerability scan, and publish to Docker Hub.
 - Published image `justherozy/flask-service` with the tags `1.0.0`, `1.0`, `sha-<commit>` and `latest`.
 
-[Unreleased]: https://github.com/justherozy/flask-deployment-patterns/compare/v1.0.1...main
+[Unreleased]: https://github.com/justherozy/flask-deployment-patterns/compare/v1.0.2...main
+[1.0.2]: https://github.com/justherozy/flask-deployment-patterns/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/justherozy/flask-deployment-patterns/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/justherozy/flask-deployment-patterns/releases/tag/v1.0.0
