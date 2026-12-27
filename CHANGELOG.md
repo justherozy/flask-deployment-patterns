@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The pipeline now fails the build when the image has a critical vulnerability that has a fix available.
+
 ## [1.0.2] - 2026-12-27
 
 ### Fixed
