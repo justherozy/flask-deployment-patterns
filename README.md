@@ -65,7 +65,7 @@ How the pipeline is secured:
 - The Docker Hub token is stored in a GitHub Environment (`docker-hub`) that only allows `main` and `v*.*.*` tags. Only the publish job can read it. Pull requests and forks never receive it.
 - Every third-party action is pinned to a full commit SHA, and the workflow token is read-only by default.
 - `main` is protected by a ruleset: changes only through pull requests, the lint, test and build checks must pass, squash merges only, no force-pushes and no deletion.
-- The Trivy scan reports HIGH and CRITICAL findings that have a fix. It does not fail the build yet.
+- The Trivy scan lists HIGH and CRITICAL findings that have a fix, and fails the build on any CRITICAL one.
 - The publish job rebuilds the image from the same commit that was tested. It does not push the exact image the build job tested.
 
 ## Design decisions
@@ -87,7 +87,7 @@ This is a reference deployment, not a hardened production service. These are the
 1. **Application server.** Flask's development server is used. Replace it with `gunicorn` behind NGINX.
 2. **Container hardening.** The container runs as a non-root user. Next steps: a read-only root filesystem and dropped Linux capabilities.
 3. **Readiness.** Add a Compose `healthcheck` on `/health` and use `depends_on: condition: service_healthy`.
-4. **Image hygiene.** Pin the `nginx` image by digest as well (tags can move) and make the Trivy scan fail the build on fixable CRITICAL findings. The Python base image is pinned by digest, Flask is pinned, a `.dockerignore` exists and every image is scanned (report-only for now).
+4. **Image hygiene.** Pin the `nginx` image by digest as well (tags can move). The Python base image is pinned by digest, Flask is pinned, a `.dockerignore` exists, every image is scanned, and the build fails on fixable CRITICAL findings.
 5. **Transport security.** Terminate TLS at NGINX with a certificate (Let's Encrypt) and redirect HTTP to HTTPS.
 6. **Automation.** Done for the image: GitHub Actions lints, tests, builds, scans and publishes it on every merge to `main` and every version tag, with commit and version tags for rollback. Not yet automated: deploying the published image to the VM.
 7. **Provisioning.** Describe the VM and firewall rules as code (Terraform) instead of console clicks.
