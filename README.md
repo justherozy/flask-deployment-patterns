@@ -51,7 +51,7 @@ The container image is built, checked and published by GitHub Actions ([`.github
 | Event | What runs | Result |
 |---|---|---|
 | Pull request | Dockerfile lint (hadolint), tests (ruff, pytest), image build, smoke test, Trivy scan | Checks only, nothing is published |
-| Push to `main` | The same checks, then publish | Image pushed as `latest` and `sha-<commit>` |
+| Push to `main` (excluding documentation-only changes) | The same checks, then publish | Image pushed as `latest` and `sha-<commit>` |
 | Tag `vX.Y.Z` | The same checks, then publish | Image pushed as `X.Y.Z`, `X.Y`, `latest` and `sha-<commit>` |
 
 The image is published to Docker Hub as `justherozy/flask-service`:
@@ -89,7 +89,7 @@ This is a reference deployment, not a hardened production service. These are the
 3. **Readiness.** Add a Compose `healthcheck` on `/health` and use `depends_on: condition: service_healthy`.
 4. **Image hygiene.** Pin the `nginx` image by digest as well (tags can move). The Python base image is pinned by digest, Flask is pinned, a `.dockerignore` exists, every image is scanned, and the build fails on fixable CRITICAL findings.
 5. **Transport security.** Terminate TLS at NGINX with a certificate (Let's Encrypt) and redirect HTTP to HTTPS.
-6. **Automation.** Done for the image: GitHub Actions lints, tests, builds, scans and publishes it on every merge to `main` and every version tag, with commit and version tags for rollback. Not yet automated: deploying the published image to the VM.
+6. **Automation.** Done for the image: GitHub Actions lints, tests, builds, scans and publishes it on every merge to `main` that changes more than documentation, and on every version tag, with commit and version tags for rollback. Not yet automated: deploying the published image to the VM.
 7. **Provisioning.** Describe the VM and firewall rules as code (Terraform) instead of console clicks.
 8. **Orchestration.** Deploy the same service on Kubernetes (Deployment, Service, Ingress, probes).
 

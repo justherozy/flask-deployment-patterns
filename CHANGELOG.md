@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - The pipeline now fails the build when the image has a critical vulnerability that has a fix available.
+- Documentation-only changes to `main` no longer publish a new image.
 
 ## [1.0.2] - 2026-12-27
 
